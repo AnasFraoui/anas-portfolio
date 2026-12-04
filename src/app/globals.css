@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@import "@fontsource-variable/big-shoulders-display";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* ───────── Design tokens ───────── */
+:root,
+[data-theme="dark"] {
+  --bg: #0b1322;
+  --surface: #101a2c;
+  --surface-2: #16233a;
+  --line: rgb(244 246 248 / 0.09);
+  --line-strong: rgb(244 246 248 / 0.2);
+  --fg: #f4f6f8;
+  --muted: #8d9ab0;
+  --accent: #35d6cf; /* turquoise */
+  --accent-ink: #35d6cf;
+  --lime: #b5f34d;
+  --lime-ink: #b5f34d;
+  --on-lime: #101a2c;
+  --glow: rgb(53 214 207 / 0.18);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #e9edf2;
+  --line: rgb(16 26 44 / 0.1);
+  --line-strong: rgb(16 26 44 / 0.25);
+  --fg: #101a2c;
+  --muted: #56627a;
+  --accent: #35d6cf;
+  --accent-ink: #0b8a85;
+  --lime: #b5f34d;
+  --lime-ink: #4a7a07;
+  --on-lime: #101a2c;
+  --glow: rgb(53 214 207 / 0.22);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-lime: var(--lime);
+  --color-lime-ink: var(--lime-ink);
+  --color-on-lime: var(--on-lime);
+
+  --font-display: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+/* ───────── Base ───────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+::selection {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ───────── Components ───────── */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10;
+  }
+
+  /* Petit libellé type télémétrie : « 01 / PROJETS » */
+  .label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted;
+  }
+
+  .display {
+    @apply font-display font-extrabold uppercase leading-[0.86] tracking-[-0.01em];
+  }
+
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-300;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  }
+  .btn-primary {
+    @apply bg-lime text-on-lime hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply bg-accent text-[#101a2c] hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply bg-surface-2 text-fg hover:bg-fg hover:text-bg;
+  }
+
+  .chip {
+    @apply inline-flex items-center border border-line px-2.5 py-1 font-mono text-[11px] tracking-wide text-muted;
+  }
+
+  .card {
+    @apply border border-line bg-surface;
+  }
+
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Bande de damier façon drapeau d'arrivée */
+  .checker {
+    background-image: conic-gradient(var(--fg) 25%, transparent 0 50%, var(--fg) 0 75%, transparent 0);
+    background-size: 12px 12px;
+  }
+
+  /* Lignes de vitesse en fond */
+  .speed-lines {
+    background-image: repeating-linear-gradient(
+      -12deg,
+      transparent 0 22px,
+      var(--line) 22px 23px
+    );
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Contenu MDX */
+  .prose-article {
+    @apply text-[17px] leading-[1.75] text-fg/90;
+  }
+  .prose-article h2 {
+    @apply mt-12 mb-4 font-display text-4xl font-extrabold uppercase leading-none text-fg;
+  }
+  .prose-article h3 {
+    @apply mt-8 mb-3 text-xl font-bold text-fg;
+  }
+  .prose-article p {
+    @apply my-5;
+  }
+  .prose-article a {
+    @apply text-accent-ink underline underline-offset-4;
+  }
+  .prose-article ul {
+    @apply my-5 list-none space-y-2 pl-0;
+  }
+  .prose-article ul li {
+    @apply relative pl-6;
+  }
+  .prose-article ul li::before {
+    content: "";
+    @apply absolute top-[0.7em] left-0 h-[2px] w-3 bg-lime;
+  }
+  .prose-article ol {
+    @apply my-5 list-decimal space-y-2 pl-6;
+  }
+  .prose-article blockquote {
+    @apply my-8 border-l-2 border-accent pl-5 text-xl italic text-fg;
+  }
+  .prose-article code {
+    @apply bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em];
+  }
+  .prose-article pre {
+    @apply my-6 overflow-x-auto border border-line bg-surface p-5 text-sm leading-relaxed;
+  }
+  .prose-article pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose-article img {
+    @apply my-8 w-full border border-line;
+  }
+}
+
+/* ───────── Animations ───────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.sweep {
+  animation: sweep 2.8s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+.blink {
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+/* Révélation au défilement (gérée par components/ui/Reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
