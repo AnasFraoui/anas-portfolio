@@ -7,7 +7,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 type Fields = "name" | "email" | "subject" | "message";
 type Status = "idle" | "sending" | "success" | "error";
 
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "73d9a60e-1a63-4d9e-8e81-1dbd37283cdd";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**

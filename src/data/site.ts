@@ -7,8 +7,7 @@ import type { Localized } from "@/i18n/config";
 export const site = {
   demo: false,
 
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://anas-portfolio.pages.dev",
-
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://anas-portfolio.anaslafraoui00.workers.dev",
   name: "Anas Lafraoui",
   initials: "AL",
 
