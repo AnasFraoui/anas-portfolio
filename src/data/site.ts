@@ -34,7 +34,10 @@ en: "Eager to put my skills into practice through real-world projects.",
 
   location: { fr: "Marrakech, Maroc", en: "Marrakech, Morocco" } satisfies Localized,
 
-photo: "/images/anas.webp" as string | null,
+  photo: "/images/anas.webp" as string | null,
+
+  cv: "/cv/CV-Anas-Lafraoui.pdf",
+
   email: "anaslafraoui00@gmail.com",
 
 socials: [
