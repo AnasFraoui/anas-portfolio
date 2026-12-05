@@ -18,7 +18,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <div>
           <p className="rise label mb-8 flex items-center gap-3">
             <span className="blink inline-block size-2 rounded-full bg-lime" />
-            {dict.hero.available}
+            {site.available[locale]}
           </p>
           <h1 className="display">
             <span className="rise block text-[clamp(4.5rem,19vw,12.5rem)]" style={{ animationDelay: "60ms" }}>
@@ -45,7 +45,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               {dict.hero.explore}
               <ArrowRight className="size-4" />
             </Link>
-            <a href={site.cv} download className="btn btn-ghost">
+            <a href={site.cv} download="CV-Anas-Lafraoui.pdf" className="btn btn-ghost">
               <Download className="size-4" />
               {dict.hero.downloadCv}
             </a>

@@ -42,6 +42,7 @@ export default async function ContactPage({ params }: Props) {
               {site.location[locale]}
             </p>
           </div>
+          {site.socials.length > 0 && (
           <div>
             <p className="label mb-4">{dict.contact.elsewhere}</p>
             <ul className="border-t border-line">
@@ -63,6 +64,7 @@ export default async function ContactPage({ params }: Props) {
               ))}
             </ul>
           </div>
+          )}
         </aside>
         <div className="card p-6 sm:p-10">
           <ContactForm t={dict.contact} />

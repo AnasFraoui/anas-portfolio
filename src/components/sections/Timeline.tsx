@@ -1,34 +1,27 @@
 import type { Locale } from "@/i18n/config";
 import type { TimelineItem } from "@/data/experience";
-import { formatMonth } from "@/lib/format";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Timeline({
   items,
   locale,
-  presentLabel,
   achievementsLabel,
   compact = false,
 }: {
   items: TimelineItem[];
   locale: Locale;
-  presentLabel: string;
   achievementsLabel?: string;
   compact?: boolean;
 }) {
   return (
     <ol className="relative border-l border-line-strong">
       {items.map((item, i) => (
-        <Reveal as="li" key={item.organization + item.start} delay={i * 80} className="relative pb-12 pl-8 last:pb-0 sm:pl-12">
+        <Reveal as="li" key={item.title.fr + item.period.fr} delay={i * 80} className="relative pb-12 pl-8 last:pb-0 sm:pl-12">
           <span className="absolute top-1.5 -left-[7px] size-[13px] border-2 border-bg bg-lime" aria-hidden />
-          <p className="label mb-3">
-            {formatMonth(item.start, locale)} — {item.end ? formatMonth(item.end, locale) : presentLabel}
-          </p>
-          <h3 className="font-display text-3xl leading-none font-extrabold uppercase sm:text-4xl">
-            {item.organization}
-          </h3>
-          <p className="mt-2 font-semibold text-accent-ink">{item.role[locale]}</p>
-          <p className="mt-3 max-w-2xl text-muted">{item.description[locale]}</p>
+          <p className="label mb-3">{item.period[locale]}</p>
+          <h3 className="font-display text-3xl leading-none font-extrabold uppercase sm:text-4xl">{item.title[locale]}</h3>
+          {item.subtitle && <p className="mt-2 font-semibold text-accent-ink">{item.subtitle[locale]}</p>}
+          {item.description && <p className="mt-3 max-w-2xl text-muted">{item.description[locale]}</p>}
           {!compact && item.achievements && (
             <div className="mt-5">
               {achievementsLabel && <p className="label mb-3">{achievementsLabel}</p>}

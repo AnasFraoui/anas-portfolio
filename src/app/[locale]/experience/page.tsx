@@ -40,7 +40,6 @@ export default async function ExperiencePage({ params }: Props) {
             <Timeline
               items={b.items}
               locale={locale}
-              presentLabel={dict.experience.present}
               achievementsLabel={dict.experience.achievements}
             />
           </div>

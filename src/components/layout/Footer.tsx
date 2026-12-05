@@ -41,6 +41,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </ul>
         </nav>
 
+        {site.socials.length > 0 && (
         <div>
           <p className="label mb-5">{dict.contact.elsewhere}</p>
           <ul className="space-y-2.5">
@@ -60,6 +61,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             ))}
           </ul>
         </div>
+        )}
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-2 py-6 font-mono text-[11px] uppercase tracking-[0.14em] text-muted sm:flex-row sm:justify-between">

@@ -14,8 +14,8 @@ export type Project = {
   title: Localized;
   summary: Localized;
   category: ProjectCategory;
-  year: string;
-  role: Localized;
+  year?: string;
+  role?: Localized;
   /** Image dans public/projects/ (ratio 16:10 conseillé). */
   cover: string;
   screenshots?: string[];
@@ -24,86 +24,34 @@ export type Project = {
   github?: string;
   demo?: string;
   overview: Localized;
-  problem: Localized;
-  approach: Localized;
-  contribution: Localized;
-  challenges: Localized;
+  // Sections facultatives : affichées seulement si renseignées.
+  problem?: Localized;
+  approach?: Localized;
+  contribution?: Localized;
+  challenges?: Localized;
 };
 
-/** ⚠️ PROJETS D'EXEMPLE — remplacez-les par vos vrais projets. */
+/** Projets (source : CV). Ajoutez vos autres projets ici. */
 export const projects: Project[] = [
   {
-    slug: "projet-exemple-wordpress",
-    title: { fr: "Projet exemple — Site WordPress", en: "Sample project — WordPress site" },
+    slug: "gestion-hotel",
+    title: { fr: "Site web de gestion d'hôtel", en: "Hotel management web app" },
     summary: {
-      fr: "Exemple de fiche projet : un site vitrine WordPress rapide et optimisé SEO.",
-      en: "Sample project card: a fast, SEO-optimised WordPress showcase site.",
-    },
-    category: "wordpress",
-    year: "2025",
-    role: { fr: "Développeur", en: "Developer" },
-    cover: "/projects/exemple-1.svg",
-    screenshots: ["/projects/exemple-2.svg", "/projects/exemple-3.svg"],
-    technologies: ["WordPress", "PHP", "CSS3", "SEO"],
-    featured: true,
-    overview: {
-      fr: "EXEMPLE — décrivez le projet en 2 ou 3 phrases : pour qui, quoi, résultat.",
-      en: "SAMPLE — describe the project in 2–3 sentences: for whom, what, result.",
-    },
-    problem: {
-      fr: "EXEMPLE — quel problème le client ou l'utilisateur avait-il ?",
-      en: "SAMPLE — what problem did the client or user have?",
-    },
-    approach: {
-      fr: "EXEMPLE — vos choix techniques et pourquoi.",
-      en: "SAMPLE — your technical choices and why.",
-    },
-    contribution: {
-      fr: "EXEMPLE — ce que vous avez fait personnellement.",
-      en: "SAMPLE — what you personally did.",
-    },
-    challenges: {
-      fr: "EXEMPLE — une difficulté rencontrée et comment vous l'avez résolue.",
-      en: "SAMPLE — one challenge you faced and how you solved it.",
-    },
-  },
-  {
-    slug: "projet-exemple-seo",
-    title: { fr: "Projet exemple — Audit SEO", en: "Sample project — SEO audit" },
-    summary: {
-      fr: "Exemple : audit technique et plan d'optimisation pour un site existant.",
-      en: "Sample: technical audit and optimisation plan for an existing site.",
-    },
-    category: "seo",
-    year: "2025",
-    role: { fr: "Consultant SEO", en: "SEO consultant" },
-    cover: "/projects/exemple-2.svg",
-    technologies: ["Google Search Console", "SEO on-page"],
-    featured: true,
-    overview: { fr: "EXEMPLE — présentation.", en: "SAMPLE — overview." },
-    problem: { fr: "EXEMPLE — problème.", en: "SAMPLE — problem." },
-    approach: { fr: "EXEMPLE — approche.", en: "SAMPLE — approach." },
-    contribution: { fr: "EXEMPLE — contribution.", en: "SAMPLE — contribution." },
-    challenges: { fr: "EXEMPLE — défis.", en: "SAMPLE — challenges." },
-  },
-  {
-    slug: "projet-exemple-nextjs",
-    title: { fr: "Projet exemple — Application web", en: "Sample project — Web app" },
-    summary: {
-      fr: "Exemple : une application web moderne développée avec React.",
-      en: "Sample: a modern web application built with React.",
+      fr: "Projet de fin d'études : une application web complète avec réservation, gestion des clients et tableau de bord.",
+      en: "Final-year project: a complete web application with booking, customer management and a dashboard.",
     },
     category: "web",
-    year: "2026",
-    role: { fr: "Développeur Full-Stack", en: "Full-stack developer" },
-    cover: "/projects/exemple-3.svg",
-    technologies: ["React", "JavaScript", "Node.js"],
+    role: { fr: "Projet de fin d'études", en: "Final-year project" },
+    cover: "/projects/gestion-hotel.svg",
+    technologies: ["React.js", "Laravel", "MySQL"],
     featured: true,
-    github: "https://github.com/votre-compte/projet",
-    overview: { fr: "EXEMPLE — présentation.", en: "SAMPLE — overview." },
-    problem: { fr: "EXEMPLE — problème.", en: "SAMPLE — problem." },
-    approach: { fr: "EXEMPLE — approche.", en: "SAMPLE — approach." },
-    contribution: { fr: "EXEMPLE — contribution.", en: "SAMPLE — contribution." },
-    challenges: { fr: "EXEMPLE — défis.", en: "SAMPLE — challenges." },
+    overview: {
+      fr: "Développement d'une application web complète de gestion d'hôtel, avec réservation, gestion des clients, tableau de bord et formulaires.",
+      en: "Built a complete hotel management web application, with booking, customer management, a dashboard and forms.",
+    },
+    approach: {
+      fr: "React.js pour le front-end, Laravel pour le back-end et MySQL pour la base de données.",
+      en: "React.js for the front-end, Laravel for the back-end and MySQL for the database.",
+    },
   },
 ];

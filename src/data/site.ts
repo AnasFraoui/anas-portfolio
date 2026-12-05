@@ -1,57 +1,54 @@
 import type { Localized } from "@/i18n/config";
 
 /**
- * ⚠️ DONNÉES D'EXEMPLE
- * Tout ce qui est marqué « EXEMPLE » ou « à compléter » doit être remplacé
- * par vos vraies informations. Passez `demo` à `false` quand c'est fait :
- * le bandeau « Contenu d'exemple » disparaîtra.
+ * Informations générales du site (source : CV d'Anas Lafraoui).
+ * `demo: true` affiche un bandeau « Contenu d'exemple » en haut du site.
  */
 export const site = {
-  demo: true,
+  demo: false,
 
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://anas-portfolio.pages.dev",
 
   name: "Anas Lafraoui",
   initials: "AL",
 
-  // EXEMPLE — votre titre professionnel exact
   title: {
-    fr: "Développeur Web — WordPress & SEO",
-    en: "Web Developer — WordPress & SEO",
+    fr: "Développeur Web & WordPress · Content Manager",
+    en: "Web & WordPress Developer · Content Manager",
   } satisfies Localized,
 
-  // EXEMPLE — 1 phrase d'accroche affichée dans le hero
   tagline: {
-    fr: "Je conçois des sites rapides, bien référencés et faciles à gérer.",
-    en: "I build fast, well-ranked websites that are easy to manage.",
+    fr: "Jeune diplômé en intelligence artificielle et génie logiciel, je développe des sites web et WordPress, avec une expérience en gestion de contenu.",
+    en: "A recent graduate in artificial intelligence and software engineering, I build websites and WordPress sites, with hands-on experience in content management.",
   } satisfies Localized,
 
-  // EXEMPLE — bio courte (3 à 5 phrases)
   bio: {
-    fr: "Texte d'exemple : présentez-vous ici en quelques phrases. Qui êtes-vous, ce que vous faites, et ce que vous recherchez (stage, emploi, freelance). Cette bio apparaît sur la page d'accueil et la page À propos.",
-    en: "Sample text: introduce yourself here in a few sentences. Who you are, what you do, and what you are looking for (internship, job, freelance). This bio appears on the home page and the About page.",
+    fr: "Titulaire d'une Licence en Intelligence Artificielle et Génie Logiciel et d'un BTS en Développement Informatique, je suis passionné par le développement logiciel et les technologies web. Je maîtrise le développement web et WordPress, et j'ai complété ce profil par une expérience en gestion de contenu éditorial.",
+    en: "Holding a Bachelor's degree in Artificial Intelligence and Software Engineering and a BTS in Computer Development, I am passionate about software development and web technologies. I am skilled in web and WordPress development, and I have rounded out this profile with experience in editorial content management.",
   } satisfies Localized,
 
-  // EXEMPLE — ville / pays
-  location: { fr: "Maroc", en: "Morocco" } satisfies Localized,
+  available: {
+    fr: "À la recherche d'une première opportunité",
+    en: "Looking for my first opportunity",
+  } satisfies Localized,
 
-  // EXEMPLE — mettez votre photo dans public/images/ puis indiquez le chemin.
-  // Laissez null pour afficher le visuel monogramme.
+  location: { fr: "Marrakech, Maroc", en: "Marrakech, Morocco" } satisfies Localized,
+
+  // Photo : placez-la dans public/images/ puis indiquez le chemin, ex. "/images/anas.jpg".
+  // null = visuel monogramme « AL ».
   photo: null as string | null,
 
-  // EXEMPLE — remplacez par votre CV (public/cv/)
   cv: "/cv/CV-Anas-Lafraoui.pdf",
 
-  // EXEMPLE — vos vrais liens
-  email: "votre-email@exemple.com",
-  socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/votre-profil" },
-    { label: "GitHub", href: "https://github.com/votre-compte" },
-  ],
+  email: "anaslafraoui00@gmail.com",
 
-  // EXEMPLE — section « En ce moment »
+  // À COMPLÉTER : ajoutez vos liens, ex.
+  // { label: "LinkedIn", href: "https://www.linkedin.com/in/..." },
+  // { label: "GitHub", href: "https://github.com/..." },
+  socials: [] as { label: string; href: string }[],
+
   currentlyWorkingOn: {
-    fr: "Ce portfolio, construit avec Next.js, TypeScript et Tailwind CSS.",
-    en: "This portfolio, built with Next.js, TypeScript and Tailwind CSS.",
+    fr: "Licence en Intelligence Artificielle et Génie Logiciel (2025 – 2026).",
+    en: "Bachelor's degree in Artificial Intelligence and Software Engineering (2025 – 2026).",
   } satisfies Localized,
 };

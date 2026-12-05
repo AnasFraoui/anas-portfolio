@@ -10,19 +10,22 @@ export function ProjectCard({
   index,
   viewLabel,
   large = false,
+  horizontal = false,
 }: {
   project: Project;
   locale: Locale;
   index: number;
   viewLabel: string;
   large?: boolean;
+  /** Image à gauche, texte à droite (utile pour un projet seul) */
+  horizontal?: boolean;
 }) {
   return (
     <Link
       href={`/${locale}/projects/${project.slug}/`}
-      className="group card relative flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-accent"
+      className={`group card relative flex h-full flex-col overflow-hidden ${horizontal ? "md:flex-row" : ""} transition-colors duration-300 hover:border-accent`}
     >
-      <div className={`relative overflow-hidden bg-surface-2 ${large ? "aspect-[16/11] lg:aspect-auto lg:min-h-[320px] lg:flex-1" : "aspect-[16/11]"}`}>
+      <div className={`relative overflow-hidden bg-surface-2 ${large ? "aspect-[16/11] lg:aspect-auto lg:min-h-[320px] lg:flex-1" : "aspect-[16/11]"} ${horizontal ? "md:w-3/5 md:shrink-0" : ""}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.cover}
@@ -37,10 +40,10 @@ export function ProjectCard({
           <ArrowUpRight className="size-5" />
         </span>
       </div>
-      <div className={`flex flex-col p-5 sm:p-6 ${large ? "lg:flex-none" : "flex-1"}`}>
+      <div className={`flex flex-col p-5 sm:p-6 ${large ? "lg:flex-none" : "flex-1"} ${horizontal ? "md:justify-center md:p-10" : ""}`}>
         <div className="label mb-3 flex items-center justify-between">
           <span className="text-accent-ink">{projectCategories[project.category][locale]}</span>
-          <span>{project.year}</span>
+          {project.year && <span>{project.year}</span>}
         </div>
         <h3 className="font-display text-3xl leading-none font-extrabold uppercase sm:text-[2.1rem]">
           {project.title[locale]}

@@ -1,9 +1,7 @@
 /**
- * Compétences par catégorie (les libellés des catégories sont traduits
- * dans src/i18n/dictionaries.ts).
- * ⚠️ EXEMPLE — gardez uniquement ce que vous maîtrisez réellement.
- * Laissez un tableau vide pour masquer une catégorie.
- * `featured: true` = affiché dans l'aperçu de la page d'accueil.
+ * Compétences par catégorie (source : CV). Les libellés des catégories
+ * sont traduits dans src/i18n/dictionaries.ts.
+ * Une catégorie vide est masquée. `featured: true` = affichée sur l'accueil.
  */
 export type SkillCategory =
   | "languages"
@@ -18,19 +16,29 @@ export type SkillCategory =
 export type Skill = { name: string; featured?: boolean };
 
 export const skills: Record<SkillCategory, Skill[]> = {
-  languages: [{ name: "JavaScript", featured: true }, { name: "PHP" }],
+  languages: [
+    { name: "JavaScript", featured: true },
+    { name: "PHP", featured: true },
+    { name: "Python" },
+    { name: "Java" },
+  ],
   frontend: [
-    { name: "HTML5", featured: true },
-    { name: "CSS3", featured: true },
-    { name: "React" },
+    { name: "HTML5" },
+    { name: "CSS3" },
+    { name: "React.js", featured: true },
+    { name: "React Native" },
+    { name: "Bootstrap" },
   ],
-  backend: [{ name: "Node.js" }],
-  cms: [{ name: "WordPress", featured: true }, { name: "Elementor" }],
+  backend: [{ name: "Laravel", featured: true }],
+  cms: [{ name: "WordPress", featured: true }],
   seo: [
-    { name: "SEO on-page", featured: true },
-    { name: "Google Search Console", featured: true },
+    { name: "SEO", featured: true },
+    { name: "SEO éditorial" },
+    { name: "Calendrier éditorial" },
+    { name: "Reels / Shorts" },
   ],
-  databases: [{ name: "MySQL" }],
-  tools: [{ name: "Git" }, { name: "VS Code" }, { name: "Figma" }],
-  systems: [{ name: "Windows" }, { name: "Linux" }],
+  databases: [{ name: "SQL" }, { name: "MySQL", featured: true }],
+  tools: [{ name: "GitHub" }, { name: "UML" }, { name: "Merise" }],
+  // À COMPLÉTER si besoin (systèmes, réseaux) — vide = catégorie masquée
+  systems: [],
 };

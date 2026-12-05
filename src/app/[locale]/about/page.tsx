@@ -60,6 +60,16 @@ export default async function AboutPage({ params }: Props) {
               </ul>
             </div>
             <div className="bg-bg p-6">
+              <p className="label mb-3">{dict.about.softSkills}</p>
+              <ul className="space-y-1.5">
+                {about.softSkills[locale].map((x) => (
+                  <li key={x} className="font-semibold">
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="bg-bg p-6 sm:col-span-2">
               <p className="label mb-3">{dict.about.objectives}</p>
               <p className="text-muted">{about.objectives[locale]}</p>
             </div>
@@ -76,7 +86,6 @@ export default async function AboutPage({ params }: Props) {
           <Timeline
             items={experience}
             locale={locale}
-            presentLabel={dict.experience.present}
             achievementsLabel={dict.experience.achievements}
           />
         </div>
@@ -85,7 +94,7 @@ export default async function AboutPage({ params }: Props) {
       <section className="border-t border-line py-20 lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
           <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)]">{dict.about.education}</h2>
-          <Timeline items={education} locale={locale} presentLabel={dict.experience.present} />
+          <Timeline items={education} locale={locale} />
         </div>
       </section>
 
@@ -95,7 +104,7 @@ export default async function AboutPage({ params }: Props) {
             <p className="font-display text-4xl font-extrabold uppercase sm:text-5xl">{dict.about.cvTitle}</p>
             <p className="mt-2 font-medium">{dict.about.cvText}</p>
           </div>
-          <a href={site.cv} download className="btn self-start bg-on-lime text-lime hover:brightness-125 sm:self-auto">
+          <a href={site.cv} download="CV-Anas-Lafraoui.pdf" className="btn self-start bg-on-lime text-lime hover:brightness-125 sm:self-auto">
             <Download className="size-4" />
             {dict.hero.downloadCv}
           </a>

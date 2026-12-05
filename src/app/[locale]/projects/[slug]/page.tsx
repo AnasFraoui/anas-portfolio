@@ -45,11 +45,16 @@ export default async function ProjectPage({ params }: Props) {
 
   const sections = [
     { key: "overview", title: d.overview, text: project.overview[locale] },
-    { key: "problem", title: d.problem, text: project.problem[locale] },
-    { key: "approach", title: d.approach, text: project.approach[locale] },
-    { key: "contribution", title: d.contribution, text: project.contribution[locale] },
-    { key: "challenges", title: d.challenges, text: project.challenges[locale] },
-  ];
+    { key: "problem", title: d.problem, text: project.problem?.[locale] },
+    { key: "approach", title: d.approach, text: project.approach?.[locale] },
+    { key: "contribution", title: d.contribution, text: project.contribution?.[locale] },
+    { key: "challenges", title: d.challenges, text: project.challenges?.[locale] },
+  ].filter((s): s is { key: string; title: string; text: string } => Boolean(s.text));
+
+  const facts = [
+    project.year && { label: d.year, value: project.year },
+    project.role && { label: d.role, value: project.role[locale] },
+  ].filter((f): f is { label: string; value: string } => Boolean(f));
 
   return (
     <article>
@@ -67,15 +72,13 @@ export default async function ProjectPage({ params }: Props) {
         </p>
 
         <dl className="mt-12 grid grid-cols-2 border-y border-line sm:grid-cols-4">
-          <div className="border-r border-line py-5 pr-4">
-            <dt className="label mb-1.5">{d.year}</dt>
-            <dd className="font-semibold">{project.year}</dd>
-          </div>
-          <div className="py-5 pr-4 pl-4 sm:border-r sm:border-line">
-            <dt className="label mb-1.5">{d.role}</dt>
-            <dd className="font-semibold">{project.role[locale]}</dd>
-          </div>
-          <div className="col-span-2 flex flex-wrap items-center gap-3 border-t border-line py-5 sm:border-t-0 sm:pl-4">
+          {facts.map((f, i) => (
+            <div key={f.label} className={`py-5 pr-4 ${i > 0 ? "pl-4" : ""} border-r border-line`}>
+              <dt className="label mb-1.5">{f.label}</dt>
+              <dd className="font-semibold">{f.value}</dd>
+            </div>
+          ))}
+          <div className="col-span-2 flex flex-wrap items-center gap-3 py-5 sm:pl-4">
             {project.github && (
               <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !py-2.5">
                 <BrandIcon name="github" />

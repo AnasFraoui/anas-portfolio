@@ -99,10 +99,10 @@ export default async function HomePage({ params }: Props) {
               </Link>
             }
           />
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr]">
+          <ul className={`grid gap-5 ${featured.length > 1 ? "md:grid-cols-2 lg:grid-cols-[1.3fr_1fr]" : ""}`}>
             {featured.map((p, i) => (
-              <Reveal as="li" key={p.slug} delay={i * 100} className={i === 0 ? "lg:row-span-2" : ""}>
-                <ProjectCard project={p} locale={locale} index={i} viewLabel={dict.projects.view} large={i === 0} />
+              <Reveal as="li" key={p.slug} delay={i * 100} className={i === 0 && featured.length > 2 ? "lg:row-span-2" : ""}>
+                <ProjectCard project={p} locale={locale} index={i} viewLabel={dict.projects.view} large={i === 0 && featured.length > 2} horizontal={featured.length === 1} />
               </Reveal>
             ))}
           </ul>
@@ -140,7 +140,7 @@ export default async function HomePage({ params }: Props) {
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading index="04" label={dict.home.experienceLabel} title={dict.home.experienceTitle} />
           <div>
-            <Timeline items={experience.slice(0, 2)} locale={locale} presentLabel={dict.experience.present} compact />
+            <Timeline items={experience.slice(0, 2)} locale={locale} compact />
             <Link href={`/${locale}/experience/`} className="btn btn-ghost mt-12">
               {dict.home.fullJourney}
               <ArrowRight className="size-4" />
