@@ -28,24 +28,19 @@ export const site = {
   } satisfies Localized,
 
   available: {
-    fr: "À la recherche d'une première opportunité",
-    en: "Looking for my first opportunity",
+ fr: "Je souhaite mettre mes compétences au service de projets concrets.",
+en: "Eager to put my skills into practice through real-world projects.",
   } satisfies Localized,
 
   location: { fr: "Marrakech, Maroc", en: "Marrakech, Morocco" } satisfies Localized,
 
-  // Photo : placez-la dans public/images/ puis indiquez le chemin, ex. "/images/anas.jpg".
-  // null = visuel monogramme « AL ».
-  photo: null as string | null,
-
-  cv: "/cv/CV-Anas-Lafraoui.pdf",
-
+photo: "/images/anas.webp" as string | null,
   email: "anaslafraoui00@gmail.com",
 
-  // À COMPLÉTER : ajoutez vos liens, ex.
-  // { label: "LinkedIn", href: "https://www.linkedin.com/in/..." },
-  // { label: "GitHub", href: "https://github.com/..." },
-  socials: [] as { label: string; href: string }[],
+socials: [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/anas-lafraoui-42a808314" },
+  { label: "GitHub", href: "https://github.com/AnasFraoui" },
+] as { label: string; href: string }[],
 
   currentlyWorkingOn: {
     fr: "Licence en Intelligence Artificielle et Génie Logiciel (2025 – 2026).",

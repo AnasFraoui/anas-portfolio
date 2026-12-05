@@ -24,8 +24,8 @@ export const about = {
   } satisfies Localized<string[]>,
 
   objectives: {
-    fr: "À la recherche d'une première opportunité, je souhaite mettre mes compétences au service de projets innovants et continuer à développer mon expertise.",
-    en: "Looking for my first opportunity, I want to put my skills to work on innovative projects and keep growing my expertise.",
+    fr: "À la recherche d'une  opportunité, je souhaite mettre mes compétences au service de projets innovants et continuer à développer mon expertise.",
+    en: "Looking for  opportunity, I want to put my skills to work on innovative projects and keep growing my expertise.",
   } satisfies Localized,
 
   softSkills: {
