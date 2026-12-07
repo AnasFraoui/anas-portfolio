@@ -42,9 +42,11 @@ export const projects: Project[] = [
     },
     category: "web",
     role: { fr: "Projet de fin d'études", en: "Final-year project" },
-    cover: "/projects/gestion-hotel.svg",
+    cover: "/projects/royalHotel.png",
     technologies: ["React.js", "Laravel", "MySQL"],
     featured: true,
+    demo: "https://royal-hotel.anaslafraoui00.workers.dev",
+
     overview: {
       fr: "Développement d'une application web complète de gestion d'hôtel, avec réservation, gestion des clients, tableau de bord et formulaires.",
       en: "Built a complete hotel management web application, with booking, customer management, a dashboard and forms.",
